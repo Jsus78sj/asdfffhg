@@ -16,9 +16,7 @@ android {
         versionCode = 5
         versionName = "1.2.2"
 
-        // Strip unused library translations; ship only English and Arabic.
-        // (androidResources.localeFilters needs AGP 8.8+; this project uses AGP 8.7.3.)
-        resourceConfigurations += listOf("en", "ar")
+        // TEMP DIAGNOSTIC: resourceConfigurations removed to test AAPT "string/app_name not found".
     }
 
     buildTypes {
