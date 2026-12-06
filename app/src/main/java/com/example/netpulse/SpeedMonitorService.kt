@@ -21,6 +21,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.IconCompat
 import com.example.netpulse.ui.format.formatSpeed
+import com.example.netpulse.widget.NetPulseWidgetUpdater
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -91,6 +92,7 @@ class SpeedMonitorService : Service() {
             stopped = true
             AppSettings.setMonitoringEnabled(this, false)
             SpeedMonitorState.updateStatus(isMonitoring = false, isConnected = isConnected)
+            NetPulseWidgetUpdater.requestUpdate(this)
             stopSampling()
             val nm = notificationManager()
             nm.cancel(UPLOAD_NOTIFICATION_ID)
@@ -104,6 +106,7 @@ class SpeedMonitorService : Service() {
         startAsForeground()
         stopped = false
         SpeedMonitorState.updateStatus(isMonitoring = true, isConnected = isConnected)
+        NetPulseWidgetUpdater.requestUpdate(this)
         updateSampling()
         return START_STICKY
     }
@@ -160,6 +163,7 @@ class SpeedMonitorService : Service() {
             val nm = notificationManager()
             cancelExtraNotification(nm)
             nm.notify(NOTIFICATION_ID, offlineNotification())
+            NetPulseWidgetUpdater.requestUpdate(this)
             return
         }
         SpeedMonitorState.updateStatus(isMonitoring = true, isConnected = true)
@@ -209,6 +213,7 @@ class SpeedMonitorService : Service() {
                     pendingSamples++
                     if (pendingSamples >= FLUSH_EVERY_SAMPLES) {
                         saveUsage(pendingRx, pendingTx)
+                        NetPulseWidgetUpdater.updateNow(applicationContext)
                         pendingRx = 0L
                         pendingTx = 0L
                         pendingSamples = 0
@@ -350,6 +355,7 @@ class SpeedMonitorService : Service() {
     override fun onDestroy() {
         stopped = true
         SpeedMonitorState.updateStatus(isMonitoring = false, isConnected = isConnected)
+        NetPulseWidgetUpdater.requestUpdate(this)
         stopSampling()
 
         if (screenReceiverRegistered) {

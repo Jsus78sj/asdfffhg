@@ -76,4 +76,14 @@
     <string name="notif_text_combined">تنزيل: %1$s · رفع: %2$s</string>
     <string name="notif_text_offline">لا يوجد اتصال بالإنترنت</string>
     <string name="notif_action_stop">إيقاف</string>
+    <string name="widget_name">مراقب سرعة NetPulse</string>
+    <string name="widget_description">عرض سرعة التنزيل والرفع، استهلاك اليوم، وزر تشغيل وإيقاف سريع على الشاشة الرئيسية.</string>
+    <string name="widget_status_live_short">نشط</string>
+    <string name="widget_status_off_short">متوقف</string>
+    <string name="widget_action_start">تشغيل</string>
+    <string name="widget_action_refresh">تحديث الويدجت</string>
+    <string name="widget_idle_hint">اضغط تشغيل</string>
+    <string name="widget_empty_today">لا استهلاك اليوم بعد</string>
+    <string name="widget_preview_dl_sample">18.4 MB/s</string>
+    <string name="widget_preview_ul_sample">3.2 MB/s</string>
 </resources>

@@ -20,6 +20,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.example.netpulse.ui.screens.NetPulseApp
 import com.example.netpulse.ui.theme.NetPulseTheme
+import com.example.netpulse.widget.NetPulseWidgetUpdater
 import java.util.concurrent.TimeUnit
 
 class MainActivity : ComponentActivity() {
@@ -42,6 +43,7 @@ class MainActivity : ComponentActivity() {
         billing = PremiumBilling(this) { owned ->
             AppSettings.setPremiumCached(this, owned)
             isPremium = AppSettings.isPremium(this)
+            NetPulseWidgetUpdater.requestUpdate(this)
         }
 
         val usageRepository = UsageRepository(applicationContext)
@@ -73,6 +75,7 @@ class MainActivity : ComponentActivity() {
                     onDynamicColorChange = {
                         dynamicColor = it
                         AppSettings.setDynamicColor(this, it)
+                        NetPulseWidgetUpdater.requestUpdate(this)
                     },
                     onSplitNotificationsChange = {
                         splitNotifications = it
@@ -87,6 +90,11 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         billing.connect()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        billing.refreshPurchases()
     }
 
     override fun onDestroy() {

@@ -49,12 +49,26 @@ jobs:
       - name: Assemble Debug APK
         run: ./gradlew assembleDebug --console=plain
 
+      - name: Verify Release R8 Shrinking (Unsigned APK)
+        run: ./gradlew assembleRelease --console=plain
+
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: netpulse-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 14
+
+      - name: Upload R8 Mapping & Diagnostic Reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: netpulse-r8-reports
+          path: |
+            app/build/outputs/mapping/release/mapping.txt
+            app/build/outputs/mapping/release/configuration.txt
+            app/build/outputs/mapping/release/usage.txt
+          retention-days: 14
+          if-no-files-found: warn
 
       - name: Upload Failure Reports
         if: failure()

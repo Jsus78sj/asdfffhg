@@ -76,4 +76,14 @@
     <string name="notif_text_combined">Down: %1$s · Up: %2$s</string>
     <string name="notif_text_offline">No internet connection</string>
     <string name="notif_action_stop">Stop</string>
+    <string name="widget_name">NetPulse Speed Monitor</string>
+    <string name="widget_description">Live download/upload speed, today's usage, and one-tap monitoring control.</string>
+    <string name="widget_status_live_short">Live</string>
+    <string name="widget_status_off_short">Off</string>
+    <string name="widget_action_start">Start</string>
+    <string name="widget_action_refresh">Refresh widget</string>
+    <string name="widget_idle_hint">Tap Start</string>
+    <string name="widget_empty_today">No usage yet today</string>
+    <string name="widget_preview_dl_sample">18.4 MB/s</string>
+    <string name="widget_preview_ul_sample">3.2 MB/s</string>
 </resources>

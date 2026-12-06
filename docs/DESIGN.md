@@ -22,3 +22,8 @@ Precision Network Telemetry Instrument (Impeccable visual world + Material 3 Exp
 - Spring physics morphing corner radius (`28dp` <-> `14dp`) on the primary Start/Stop button.
 - Touch targets strictly `>= 48dp` (`minRowHeight = 56dp` for toggle rows).
 - RTL full mirroring via logical `start`/`end` alignment and `android:autoMirrored="true"` directional vectors.
+
+## Home Screen Widget (Jetpack Glance Canonical Layouts)
+- **Canonical Patterns:** Compact 2x2 Single KPI Card, Wide 4x2 Dual-Metric Telemetry Card, Expanded 4x3+ Telemetry + Today Footer.
+- **Theming:** `GlanceTheme` with `ColorProviders(light = NetPulseLightColorScheme, dark = NetPulseDarkColorScheme)` and Android 12+ Material You opt-in synced to `AppSettings.isDynamicColor`.
+- **Touch Targets & RTL:** Control pills and Refresh button strictly `48dp` height/size; logical `Alignment.Start` and `paddingStart` for clean Arabic RTL mirroring.

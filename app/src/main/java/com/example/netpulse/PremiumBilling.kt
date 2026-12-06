@@ -13,12 +13,32 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 
-/** One-time Play Billing 7.x purchase handler for netpulse_premium. */
+/** Pure entitlement helper for deterministic unit testing without Android mocks. */
+internal object PremiumEntitlementPolicy {
+    fun isPurchasedEntitlement(
+        products: List<String>,
+        purchaseState: Int,
+        targetProductId: String = PremiumBilling.PRODUCT_ID
+    ): Boolean =
+        products.contains(targetProductId) &&
+            purchaseState == Purchase.PurchaseState.PURCHASED
+}
+
+/**
+ * One-time Play Billing Library 8.x purchase handler for `netpulse_premium`.
+ *
+ * PBL 8.x migration highlights:
+ * - Uses native `enableAutoServiceReconnection()` instead of custom reconnect/retry logic.
+ * - Uses PBL 8.x `QueryProductDetailsResult` (`productDetailsList`) callback signature.
+ * - Keeps `PendingPurchasesParams.enableOneTimeProducts()` and mandatory acknowledgement.
+ */
 class PremiumBilling(
     context: Context,
     private val onPremiumChanged: (Boolean) -> Unit
 ) {
     private val appContext = context.applicationContext
+
+    @Volatile
     private var productDetails: ProductDetails? = null
 
     private val client: BillingClient = BillingClient.newBuilder(appContext)
@@ -30,6 +50,7 @@ class PremiumBilling(
         .enablePendingPurchases(
             PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
         )
+        .enableAutoServiceReconnection()
         .build()
 
     fun connect() {
@@ -47,7 +68,9 @@ class PremiumBilling(
                 }
             }
 
-            override fun onBillingServiceDisconnected() = Unit
+            override fun onBillingServiceDisconnected() {
+                // Reconnection is handled natively by BillingClient via enableAutoServiceReconnection().
+            }
         })
     }
 
@@ -61,15 +84,26 @@ class PremiumBilling(
             .setProductList(listOf(product))
             .build()
 
-        client.queryProductDetailsAsync(params) { result, details ->
+        client.queryProductDetailsAsync(params) { result, queryProductDetailsResult ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                productDetails = details.firstOrNull()
+                val fetched = queryProductDetailsResult.productDetailsList
+                productDetails = fetched.firstOrNull { it.productId == PRODUCT_ID }
+                    ?: fetched.firstOrNull()
             }
         }
     }
 
     fun launchPurchase(activity: Activity): Boolean {
-        val details = productDetails ?: return false
+        val details = productDetails
+        if (details == null) {
+            // Attempt a fresh product query so a retry succeeds once Billing is ready.
+            if (client.isReady) {
+                queryProduct()
+            } else {
+                connect()
+            }
+            return false
+        }
 
         val productParams = BillingFlowParams.ProductDetailsParams.newBuilder()
             .setProductDetails(details)
@@ -79,13 +113,11 @@ class PremiumBilling(
             .setProductDetailsParamsList(listOf(productParams))
             .build()
 
-        client.launchBillingFlow(activity, params)
-        return true
+        val launchResult = client.launchBillingFlow(activity, params)
+        return launchResult.responseCode == BillingClient.BillingResponseCode.OK
     }
 
     fun refreshPurchases() {
-        if (!client.isReady) return
-
         val params = QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.INAPP)
             .build()
@@ -102,12 +134,16 @@ class PremiumBilling(
     private fun handlePurchases(purchases: List<Purchase>) {
         val owned = purchases.filter(::isPremiumPurchase)
         owned.forEach(::acknowledgeIfNeeded)
-        if (owned.isNotEmpty()) onPremiumChanged(true)
+        if (owned.isNotEmpty()) {
+            onPremiumChanged(true)
+        }
     }
 
     private fun isPremiumPurchase(purchase: Purchase): Boolean =
-        purchase.products.contains(PRODUCT_ID) &&
-            purchase.purchaseState == Purchase.PurchaseState.PURCHASED
+        PremiumEntitlementPolicy.isPurchasedEntitlement(
+            products = purchase.products,
+            purchaseState = purchase.purchaseState
+        )
 
     private fun acknowledgeIfNeeded(purchase: Purchase) {
         if (purchase.isAcknowledged) return

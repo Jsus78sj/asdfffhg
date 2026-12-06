@@ -10,6 +10,9 @@ class UsageRepository(context: Context) {
     fun observeLast30Days() =
         dao.observeSince(dateString(LocalDate.now().minusDays(29)))
 
+    suspend fun getTodayUsage(): DailyUsage? =
+        dao.getByDate(dateString(LocalDate.now()))
+
     suspend fun addSample(
         receivedDelta: Long,
         transmittedDelta: Long

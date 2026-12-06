@@ -13,13 +13,19 @@ android {
         applicationId = "com.example.netpulse"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 5
+        versionName = "1.2.2"
+    }
+
+    androidResources {
+        // Strip unused library translations; ship only English and Arabic.
+        localeFilters += listOf("en", "ar")
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -58,6 +64,10 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
+    // Jetpack Glance Home Screen Widget (Material 3) - # VERIFY against latest Maven release
+    implementation("androidx.glance:glance-appwidget:1.1.1") // # VERIFY
+    implementation("androidx.glance:glance-material3:1.1.1") // # VERIFY
+
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
     implementation("androidx.room:room-runtime:2.6.1")
@@ -65,7 +75,8 @@ dependencies {
     ksp("androidx.room:room-compiler:2.6.1")
 
     implementation("androidx.work:work-runtime-ktx:2.9.1")
-    implementation("com.android.billingclient:billing-ktx:7.1.1")
+    // Upgraded to Google Play Billing Library 8.x (compileSdk 35, minSdk 24) - # VERIFY latest 8.x/9.x patch on Maven
+    implementation("com.android.billingclient:billing-ktx:8.0.0") // # VERIFY
 
     testImplementation("junit:junit:4.13.2")
 }

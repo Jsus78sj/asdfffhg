@@ -22,3 +22,8 @@ Deliver a precision, slop-free live internet speed monitor and 30-day data usage
 | Pulse (`LivePulseScreen`) | Live Download/Upload speed, status bar preview, today snapshot | Start / Stop Speed Monitor |
 | History (`UsageHistoryScreen`) | 30-day KPI totals, interactive dual-series chart, daily list | Tap day bar / Retry / Start |
 | Settings (`SettingsScreen`) | Pro upgrade, Dark Theme, Split Notifications, Dynamic Color, Battery | Upgrade / Toggle Preferences |
+
+## v1.2.0 Addition: Home Screen Widget (Jetpack Glance)
+- Responsive Material 3 home screen widget (`NetPulseWidget`) supporting Compact (2x2), Wide (4x2), and Expanded (4x3+) launcher layouts.
+- One-tap Start/Stop monitoring and manual Refresh via Glance `ActionCallback`, plus tap-to-open `MainActivity`.
+- Battery-safe refresh triggered on Start/Stop, connectivity changes, and 10-second Room flush while screen is on.
