@@ -97,8 +97,7 @@ fun StatusPreviewCard(
                 val badgeText = when {
                     !isMonitoring || !isConnected -> "--"
                     showSplit -> "↓${formatCompactSpeed(downloadBps)}  ↑${formatCompactSpeed(uploadBps)}"
-                    else -> "↓${formatCompactSpeed(downloadBps)}
-↑${formatCompactSpeed(uploadBps)}"
+                    else -> "↓${formatCompactSpeed(downloadBps)}\n↑${formatCompactSpeed(uploadBps)}"
                 }
                 Text(
                     text = badgeText,
