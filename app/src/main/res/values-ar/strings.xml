@@ -1,3 +1,79 @@
 <resources>
-    <string name="app_name">نبض النت</string>
+    <string name="app_name">NetPulse</string>
+
+    <string name="tab_live">النبض</string>
+    <string name="tab_history">السجل</string>
+    <string name="tab_settings">الإعدادات</string>
+
+    <string name="status_active">المراقبة نشطة</string>
+    <string name="status_stopped">المراقبة متوقفة</string>
+    <string name="status_offline">لا يوجد اتصال</string>
+    <string name="live_sample_rate">1 ثانية · TrafficStats</string>
+
+    <string name="label_download">التنزيل</string>
+    <string name="label_upload">الرفع</string>
+    <string name="label_dl_short">تنزيل</string>
+    <string name="label_ul_short">رفع</string>
+    <string name="label_today">اليوم</string>
+
+    <string name="action_start_monitoring">بدء مراقبة السرعة</string>
+    <string name="action_stop_monitoring">إيقاف مراقبة السرعة</string>
+    <string name="action_start_now">بدء القياس الآن</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_open">فتح</string>
+
+    <string name="status_preview_title">معاينة شريط الحالة</string>
+    <string name="status_preview_combined">أيقونة موحدة للتنزيل والرفع</string>
+    <string name="status_preview_split">أيقونتان منفصلتان: ↓ للتنزيل و ↑ للرفع</string>
+
+    <string name="today_snapshot_title">ملخص استهلاك اليوم</string>
+    <string name="today_download">تنزيل اليوم</string>
+    <string name="today_upload">رفع اليوم</string>
+
+    <string name="battery_card_title">استقرار القياس بالخلفية</string>
+    <string name="battery_card_short">استثناء التطبيق من قيود توفير الطاقة</string>
+    <string name="battery_settings_title">إعدادات توفير الطاقة</string>
+    <string name="battery_settings_desc">لضمان عمل القياس في الخلفية على أجهزة شاومي وسامسونج وهواوي، استثنِ NetPulse من توفير الطاقة.</string>
+
+    <string name="history_chart_title">استهلاك آخر 30 يوماً</string>
+    <string name="history_total_30d">إجمالي 30 يوماً</string>
+    <string name="history_peak_day">أعلى يوم استهلاك</string>
+    <string name="history_daily_breakdown">تفصيل الاستهلاك اليومي</string>
+    <string name="history_empty_title">لا يوجد سجل استهلاك بعد</string>
+    <string name="history_empty_body">ابدأ مراقبة السرعة ليقوم NetPulse بحفظ استهلاكك اليومي للتنزيل والرفع تلقائياً.</string>
+    <string name="history_error_title">تعذّر قراءة سجل الاستهلاك</string>
+    <string name="history_error_body">حدث تعارض مؤقت أثناء قراءة السجل المحلي. يمكنك إعادة المحاولة بأمان دون فقدان البيانات.</string>
+
+    <string name="pro_title">NetPulse Pro</string>
+    <string name="pro_badge_active">مفعّل</string>
+    <string name="pro_badge_onetime">مرة واحدة</string>
+    <string name="pro_description">افتح الثيم الداكن وأيقونتَي التنزيل والرفع المنفصلتين في شريط الحالة بشراء واحد لمدى الحياة.</string>
+    <string name="pro_button_buy">الترقية إلى NetPulse Pro</string>
+    <string name="pro_button_owned">الميزات الإضافية مفعّلة</string>
+    <string name="billing_unavailable">متجر Google Play غير جاهز حالياً. تحقق من الاتصال وحاول مجدداً.</string>
+
+    <string name="settings_section_preferences">المظهر والإشعارات</string>
+    <string name="settings_section_system">النظام والعمل بالخلفية</string>
+    <string name="setting_dark_theme">الثيم الداكن</string>
+    <string name="setting_dark_theme_desc">لوحة فحمية عالية التباين ومريحة للعين</string>
+    <string name="setting_split_notif">إشعاران منفصلان للتنزيل والرفع</string>
+    <string name="setting_split_notif_desc">عرض أيقونة مستقلة لكل اتجاه في شريط الحالة</string>
+    <string name="setting_dynamic_color">الألوان الديناميكية (Material You)</string>
+    <string name="setting_dynamic_color_desc">تناسق ألوان التطبيق مع خلفية أندرويد 12+</string>
+    <string name="setting_pro_locked">يتطلب NetPulse Pro</string>
+
+    <string name="app_version_footer">NetPulse الإصدار %1$s</string>
+
+    <string name="a11y_locked_pro">ميزة مدفوعة مقفلة</string>
+    <string name="a11y_usage_chart">مخطط استهلاك %1$d يوماً. اليوم المحدد %2$s: تنزيل %3$s، رفع %4$s.</string>
+
+    <string name="notif_channel_name">مراقبة سرعة الإنترنت</string>
+    <string name="notif_channel_desc">يعرض سرعة تنزيل ورفع البيانات مباشرة</string>
+    <string name="notif_title_download">NetPulse — التنزيل</string>
+    <string name="notif_title_upload">NetPulse — الرفع</string>
+    <string name="notif_text_download">سرعة التنزيل: %1$s</string>
+    <string name="notif_text_upload">سرعة الرفع: %1$s</string>
+    <string name="notif_text_combined">تنزيل: %1$s · رفع: %2$s</string>
+    <string name="notif_text_offline">لا يوجد اتصال بالإنترنت</string>
+    <string name="notif_action_stop">إيقاف</string>
 </resources>
